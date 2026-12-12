@@ -106,10 +106,14 @@ def discord_embeds_from_tweet(tweet, show_stat=True):
         name=f'{tweet["user"]["name"]} (@{tweet["user"]["screen_name"]})',
         icon_url=tweet["user"]["profile_image_url_https"], url=tweet_url
     )
-    embed.description = tweet.get("full_text", tweet.get("text"))[slice(*tweet['display_text_range'])]
+    embed.description = tweet.get("full_text", tweet.get("text"))
+    if 'display_text_range' in tweet:
+        embed.description = embed.description[slice(*tweet['display_text_range'])]
     if "quoted_status_result" in tweet:
         append_tweet = tweet["quoted_status_result"]
-        append_description = append_tweet.get("full_text", append_tweet.get("text"))[slice(*append_tweet['display_text_range'])]
+        append_description = append_tweet.get("full_text", append_tweet.get("text"))
+        if 'display_text_range' in append_tweet:
+            append_description = append_description[slice(*append_tweet['display_text_range'])]
         append_url = f'https://twitter.com/{append_tweet["user"]["screen_name"]}/status/{append_tweet["id_str"]}'
         append_name = f'{append_tweet["user"]["name"]} ([@{append_tweet["user"]["screen_name"]}]({append_url}))'
         lines = append_description.split("\n")

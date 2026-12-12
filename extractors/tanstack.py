@@ -78,9 +78,14 @@ def parse_html(html: str) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
         records.append(store['client:root'])
 
     for msg in graphql_messages:
-        if msg.get('kind') == 1 and isinstance(msg.get('result'), dict):
+        result = msg.get('result')
+        if (
+            msg.get('kind') == 1 and
+            isinstance(result, dict) and
+            isinstance(result.get("value"), str)
+        ):
             # new format: {"kind": "Result.Ok", "value": "<JSON>"}
-            records.append(myjson.loads(msg['result']['value']))
+            records.append(myjson.loads(result['value']))
     return matches, records
 
 def peek(reader: "io.StringIO", size: int):
@@ -94,6 +99,71 @@ def skip_space(reader: "io.StringIO"):
     while c and c in ' \t\n':
         reader.read(1)
         c = peek(reader, 1)
+
+def skip_balanced_group(reader: "io.StringIO"):
+    stack = []
+    quote, escape = None, False
+    while True:
+        c = reader.read(1)
+        assert c, "EOF while skipping"
+        # quotation mark
+        if quote:
+            if escape:
+                # escape one character
+                escape = False
+            elif c == "\\":
+                escape = True
+            elif c == quote:
+                # same character as the quotation mark, closing
+                quote = None
+            continue
+        if c == "'" or c == '"':
+            quote = c
+            continue
+        if c == "/":
+            if peek(reader, 1) == "/":
+                # // comment
+                while reader.read(1) not in ("\n", ""):
+                    pass
+                continue
+            elif peek(reader, 1) == "*":
+                # /* comment
+                reader.read(1)
+                while True:
+                    if reader.read(1) == "*" and peek(reader, 1) == "/":
+                        # */ detected, consume and exit
+                        reader.read(1)
+                        break
+                continue
+        if c in ("(", "[", "{"):
+            stack.append(c)
+            continue
+        if c in (")", "]", "}"):
+            # not checking matching pair, just check emptiness
+            if not stack:
+                return
+            stack.pop()
+            if not stack:
+                return
+
+def skip_js_expression(reader: "io.StringIO"):
+    # skipping (fn)(args) / (fn)().xxx / ...
+    skip_balanced_group(reader)
+    while True:
+        c = peek(reader, 1)
+        if c in ("(", "["):
+            skip_balanced_group(reader)
+        elif c == ".":
+            reader.read(1)
+            while True:
+                c2 = peek(reader, 1)
+                if not (
+                    c2 and (c2.isalnum() or c2 in ("_", "$"))
+                ):
+                    break
+                reader.read(1)
+        else:
+            break
 
 def hydrate(relayRecords: Dict[str, Any]) -> Dict[str, Any]:
     def hydrate_internal(content: Dict[str, Any]):
@@ -204,6 +274,7 @@ def parse_js_object(reader: "io.StringIO", R: Dict[int, Any]):
     elif c == '(':
         # the start of something like $R[61]=($R[62]=(stream) => new ReadableStream({ start(controller) {
         assert_next_character(reader, '($R[')
+        skip_js_expression(reader)
         return ..., True
     else:
         assert False, f"Unexpected character {c!r} at position {reader.tell()} (After: {reader.read(10)})"
@@ -268,7 +339,7 @@ def parse_js_array(reader: "io.StringIO", R: Optional[Dict[int, Any]] = None) ->
 if __name__ == "__main__":
     import sys
     with open("_temp/tweet.html" if len(sys.argv) < 2 else sys.argv[1]) as f:
-        with open("_temp/tweet.json" if len(sys.argv) < 2 else sys.argv[1].replace(".html", ".json"), "w") as g:
+        with open("_temp/tweet_3.json" if len(sys.argv) < 2 else sys.argv[1].replace(".html", ".json"), "w") as g:
             parsed = parse_html(f.read())
             try:
                 import json
@@ -276,11 +347,12 @@ if __name__ == "__main__":
             except:
                 g.write(parsed)
     if len(sys.argv) < 2:
-        with open("_temp/tweet2.html") as f:
-            with open("_temp/tweet2.json", "w") as g:
-                parsed = parse_html(f.read())
-                try:
-                    import json
-                    g.write(json.dumps(parsed, indent = 4, ensure_ascii = False))
-                except:
-                    g.write(parsed)
+        for i in range(2, 6):
+            with open(f"_temp/tweet{i}.html") as f:
+                with open(f"_temp/tweet{i}.json", "w") as g:
+                    parsed = parse_html(f.read())
+                    try:
+                        import json
+                        g.write(json.dumps(parsed, indent = 4, ensure_ascii = False))
+                    except:
+                        g.write(parsed)

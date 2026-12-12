@@ -290,7 +290,7 @@ def get_user_instructions(ac: str, records: List[Dict[str, Any]]) -> List[Dict[s
         (
             record["data"]["user_result_by_screen_name"]["result"]
             for record in records
-            if record.get("data", {}).get("user_result_by_screen_name", {}).get("result", {}).get("core", {}).get("screen_name") == ac
+            if record.get("data", {}).get("user_result_by_screen_name", {}).get("result", {}).get("__typename") == "User" # get("core", {}).get("screen_name") == ac
         ), None
     )
     if match_user_entry is None:

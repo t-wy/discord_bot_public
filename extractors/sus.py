@@ -85,8 +85,10 @@ def parse_chart(content: str) -> Dict[str, Any]: #, min_num_measures: int = 0):
                     bpm_mapping[ln_header[3:]] = float(ln_data)
                     continue
                 if ln_header[:3] == "TIL":
-                    data = ln_data[1:-1]
-                    speed_mapping[ln_header[3:]] = list(map(parse_speed, data.split(", "))) if data else []
+                    data = ln_data.strip("\", ") # remove spaces, quotation marks and commas at the two ends
+                    speed_mapping[ln_header[3:]] = list(
+                        map(parse_speed, data.split(", "))
+                    ) if data else []
                     continue
 
             measure_raw = ln_header[:3]
