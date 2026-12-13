@@ -125,36 +125,6 @@ class GameColor:
 # categorized glossary lists
 
 class BasicGlossary:
-    hidden = _(
-       "Hidden",
-        ja      = "非表示",
-        zh_TW   = "隱藏",
-        zh_CN   = "隐藏"
-    )
-    titles = _(
-       "Title(s)",
-        ja      = "称号",
-        zh_TW   = "稱號",
-        zh_CN   = "称号"
-    )
-    none = _(
-       "None",
-        ja      = "なし",
-        zh_TW   = "無",
-        zh_CN   = "无"
-    )
-    label = _(
-       "Label",
-        ja      = "ラベル",
-        zh_TW   = "標籤",
-        zh_CN   = "标签"
-    )
-    stated = _(
-       "Stated",
-        ja      = "記載",
-        zh_TW   = "標示",
-        zh_CN   = "标示"
-    )
     actual = _(
        "Actual",
         ja      = "実際",
@@ -166,6 +136,45 @@ class BasicGlossary:
         ja      = "推測",
         zh_TW   = "猜測",
         zh_CN   = "猜测"
+    )
+    hidden = _(
+       "Hidden",
+        ja      = "非表示",
+        zh_TW   = "隱藏",
+        zh_CN   = "隐藏"
+    )
+    label = _(
+       "Label",
+        ja      = "ラベル",
+        zh_TW   = "標籤",
+        zh_CN   = "标签"
+    )
+    none = _(
+       "None",
+        ja      = "なし",
+        zh_TW   = "無",
+        zh_CN   = "无"
+    )
+    private = _(
+        "Private",
+        ja    = "非公開",
+        zh_TW = "非公開",
+        zh_CN = "不公开",
+        en    = "Private",
+        ko    = "비공개",
+        id    = "Privat",
+    )
+    stated = _(
+       "Stated",
+        ja      = "記載",
+        zh_TW   = "標示",
+        zh_CN   = "标示"
+    )
+    titles = _(
+       "Title(s)",
+        ja      = "称号",
+        zh_TW   = "稱號",
+        zh_CN   = "称号"
     )
 
 class CardGlossary:
@@ -238,8 +247,10 @@ class CardGlossary:
     """check also SongGlossary.pronunciation"""
     rarity = _(
        "Rarity",
-        ja      = "レア度",
-        zh      = "稀有度"
+        ja      = "レア度", # レアリティ
+        zh      = "稀有度",
+        ko      = "희귀도",
+        id      = "Kelangkaan",
     )
     unlock_at_level = _(
        "Unlock at Lv. {}",
@@ -265,8 +276,9 @@ class CharacterGlossary:
        "Birthday",
         ja      = "誕生日",
         zh      = "生日",
-        ko      = "생일",
-        ko_Kore = "生日"
+        ko      = "생일", # 탄생일
+        ko_Kore = "生日", # 誕生日
+        id      = "Ulang Tahun",
     ) # differ from "DOB"
     birthplace = _(
        "Birthplace",
@@ -295,6 +307,13 @@ class CharacterGlossary:
         zh      = "CV",
         ko      = "CV"
     ) # 配音員 / 성우 (聲優) / 담당 성우 (擔當 聲優)
+    debut = _(
+       "Debut",
+        ja      = "デビュー",
+        zh      = "出道日",
+        ko      = "데뷔",
+        id      = "Debut",
+    ) # debut date
     dislikes = _(
        "Dislikes",
         ja      = "苦手",
@@ -313,15 +332,25 @@ class CharacterGlossary:
        "DOB",
         ja      = "誕生日",
         zh      = "生日",
-        ko      = "생일",
-        ko_Kore = "生日"
+        ko      = "생일", # 탄생일
+        ko_Kore = "生日", # 誕生日
+        id      = "Ulang Tahun",
     ) # differ from "birthday"
+    fanname = _(
+       "Fan Name",
+        ja      = "ファンネーム",
+        zh_TW   = "粉絲名稱",
+        zh_CN   = "粉丝名",
+        ko      = "팬네임",
+        id      = "Nama Penggemar",
+    )
     favorite_food = _(
-       "Favorite Food", en_GB   = "Favourite Food",
+       "Favorite Food",
+        en_GB   = "Favourite Food",
         ja      = "好きな食べ物",
         zh_TW   = "喜歡的食物",
-        zh      = "喜欢的食物",
-        ko      = "좋아하는 음식"
+        zh_CN   = "喜欢的食物",
+        ko      = "좋아하는 음식",
     )
     height = _(
        "Height",
@@ -349,10 +378,11 @@ class CharacterGlossary:
        "Image Color",
         ja      = "イメージカラー",
         zh      = "代表色",
-        ko      = "소개"
+        ko      = "색상"
     )
     least_favorite_food = _(
-       "Least Favorite Food", en_GB   = "Least Favourite Food",
+       "Least Favorite Food",
+        en_GB   = "Least Favourite Food",
         ja      = "嫌いな食べ物",
         zh_TW   = "討厭的食物",
         zh_CN   = "讨厌的食物",
@@ -366,11 +396,12 @@ class CharacterGlossary:
         ko      = "좋아하는 것"
     ) # aks Liking / 기호 (嗜好)
     profiles = _(
-       "Profiles",
-       ja       = "プロフィール",
-       zh_TW    = "角色個人資料",
-       zh_CN    = "角色个人资料",
-       ko       = "캐릭터 프로필"
+        "Profiles",
+        ja       = "プロフィール",
+        zh_TW    = "角色個人資料",
+        zh_CN    = "角色个人资料",
+        ko       = "캐릭터 프로필",
+        id       = "Profil Karakter",
     )
     pronunciation = _(
        "Pronunciation",
@@ -464,7 +495,8 @@ class EventGlossary:
        "Bonus Members",
         ja      = "キャラクターボーナス",
         zh      = "Bonus 角色",
-        ko      = "캐릭터 보너스"
+        ko      = "캐릭터 보너스",
+        id      = "Bonus Member",
     )
     """actually referring to the character"""
     character_bonus = _(
@@ -505,14 +537,16 @@ class EventGlossary:
         ja      = "開催期間",
         zh_TW   = "舉辦時間",
         zh_CN   = "举办时间",
-        ko      = "개최 기간"
+        ko      = "개최 기간",
+        id      = "Periode Event",
     )
     event_results = _(
        "Event Results",
         ja      = "結果発表",
         zh_TW   = "結果發表",
         zh_CN   = "结果发表",
-        ko      = "결과 발표"
+        ko      = "결과 발표",
+        id      = "Periode Pengumuman Hasil",
     )
     new_event_characters = _(
        "New Event Characters",
@@ -551,67 +585,101 @@ class PlayerGlossary:
        "Basic Info",
         ja      = "基本情報",
         zh_TW   = "基本情報",
-        zh_CN   = "基本情报"
+        zh_CN   = "基本情报",
     )
     comment = _(
        "Comment",
         ja      = "コメント",
-        zh      = "留言"
+        zh      = "留言",
     )
     introduction = _(
        "Introduction",
         ja      = "紹介文",
         zh_TW   = "介紹文",
-        zh_CN   = "介绍文"
+        zh_CN   = "介绍文",
     )
     last_login = _(
        "Last Login",
         ja      = "最終ログイン",
-        zh      = "最近登入"
+        zh      = "最近登入",
+        zh_CN   = "最后登录",
+        ko      = "최종 로그인한 시간",
+        id      = "Login Terakhir",
+    )
+    last_login_date = _(
+       "Last Login Date",
+        ja      = "最終ログイン日",
+        zh      = "最近登入日期",
+        zh_CN   = "最后登录日期",
+        ko      = "최종 로그인한 날",
+        id      = "Tanggal Login Terakhir",
     )
     player_search = _(
        "Player Search",
         ja      = "プレーヤー検索",
         zh_TW   = "玩家搜尋",
-        zh_CN   = "玩家搜索"
+        zh_CN   = "玩家搜索",
+        ko      = "플레이어 검색",
+        id      = "Cari Player",
+    )
+    profile = _(
+       "Profile",
+        ja      = "プロフィール",
+        zh_TW   = "個人檔案",
+        zh_CN   = "个人资料",
+        en      = "Profile",
+        ko      = "프로필",
+        id      = "Profil",
     )
     rank = _(
        "Rank",
         ja      = "ランク",
         zh_TW   = "等級",
-        zh_CN   = "等级"
+        zh_CN   = "等级",
+        ko      = "랭크",
+        id      = "Rank",
     )
     rate = _(
        "Rate",
         ja      = "レート",
-        zh_TW   = "Rate",
-        zh_CN   = "Rate"
+        zh_TW   = "Rate", # 評級
+        zh_CN   = "Rate", # 评定值
+        ko      = "레이트",
+        id      = "Rate",
     )
     registration_time = _(
         "Registration Time",
         ja      = "登録日時",
         zh_TW   = "註冊時間",
-        zh_CN   = "注册时间"
+        zh_CN   = "注册时间",
     )
+    status = _(
+       "Status Message",
+        ja      = "ひとこと",
+        zh_TW   = "個人狀態",
+        zh_CN   = "一句话介绍",
+        ko      = "한마디",
+        id      = "Pesan Pemain",
+    ) # Player message used in holodori
 
 class CircleGlossary:
     circle_comment = _(
        "Circle Comment",
         ja      = "サークル説明",
         zh_TW   = "社團說明",
-        zh_CN   = "社团说明"
+        zh_CN   = "社团说明",
     )
     circle_info = _(
        "Circle Info",
         ja      = "サークル情報",
         zh_TW   = "社團情報",
-        zh_CN   = "社团情报"
+        zh_CN   = "社团情报",
     )
     circle_search = _(
        "Circle Search",
         ja      = "サークル検索",
         zh_TW   = "社團搜尋",
-        zh_CN   = "社团搜索"
+        zh_CN   = "社团搜索",
     )
 
 class RankingGlossary:
@@ -692,11 +760,12 @@ class SongGlossary:
     """アーティスト\n\nrefer to the artist(s) featured in the song"""
 
     arrangement = _(
-       "Arrangement",
+       "Arrangement", # Arranger
         ja      = "編曲",
         zh_TW   = "編曲",
         zh_CN   = "编曲",
-        ko      = "편곡"
+        ko      = "편곡",
+        id      = "Aransemen",
     )
     """編曲\n\nrefer to the arranger(s) of the song"""
 
@@ -729,6 +798,14 @@ class SongGlossary:
         zh_CN   = "谱面搜索"
     )
     """譜面検索\n\nused as embed title"""
+
+    composer = _(
+       "Composer",
+        ja      = "作曲",
+        zh      = "作曲",
+        ko      = "작곡",
+        id      = "Komposer",
+    )
 
     cover_song = _(
        "Cover Song",
@@ -800,7 +877,11 @@ class SongGlossary:
     live = _(
        "Live",
         ja      = "ライブ",
-        zh      = "公演"
+        zh_TW   = "Live", # 公演
+        zh_CN   = "演出",
+        en      = "Live",
+        ko      = "라이브",
+        id      = "Live",
     )
     """ライブ\n\nNaming of a specific entry with charts of different difficulties"""
 
@@ -809,7 +890,8 @@ class SongGlossary:
         ja      = "作詞",
         zh_TW   = "作詞",
         zh_CN   = "作词",
-        ko      = "작사"
+        ko      = "작사",
+        id      = "Lirik",
     )
     """作詞\n\nrefer to the lyricist(s) of the song"""
 
@@ -820,19 +902,16 @@ class SongGlossary:
         zh_CN   = "过场时间"
     )
 
-    music = _(
-       "Music",
-        ja      = "作曲",
-        zh      = "作曲",
-        ko      = "작곡"
-    )
+    music = composer
     """作曲\n\nrefer to the composer(s) of the song"""
 
     note_count = _(
        "Note Count",
         ja      = "ノーツ数",
-        zh_TW   = "Note 數",
-        zh_CN   = "Note 数"
+        zh_TW   = "Note 數", # 音符數量
+        zh_CN   = "Note 数", # 音符数量
+        ko      = "노트 수",
+        id      = "Jumlah Not",
     )
     """ノーツ数"""
 
@@ -894,7 +973,9 @@ class SongGlossary:
     song_level = _(
        "Song Lv.",
         ja      = "楽曲 Lv.",
-        zh      = "歌曲 Lv."
+        zh      = "歌曲 Lv.",
+        ko      = "악곡 레벨",
+        id      = "Level Lagu",
     )
     """楽曲 Lv.\n\nrefer to the difficulty level of the chart"""
 
